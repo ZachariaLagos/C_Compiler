@@ -1,0 +1,132 @@
+fn make_board(rows: int, cols: int) -> [[int]]
+{
+    let board: [[int]] = alloc(rows)
+    let r: int = 0
+    while r < rows
+    {
+        set board[r] = alloc(cols)
+        let c: int = 0
+        while c < cols
+        {
+            set board[r][c] = 0
+            set c = c + 1
+        }
+        set r = r + 1
+    }
+    return board
+}
+
+fn get(board: [[int]], r: int, c: int, rows: int, cols: int) -> int
+{
+    if r < 0 return 0
+    if r >= rows return 0
+    if c < 0 return 0
+    if c >= cols return 0
+    return board[r][c]
+}
+
+fn count_neighbors(board: [[int]], r: int, c: int, rows: int, cols: int) -> int
+{
+    let n: int = 0
+    set n = n + get(board, r - 1, c - 1, rows, cols)
+    set n = n + get(board, r - 1, c,     rows, cols)
+    set n = n + get(board, r - 1, c + 1, rows, cols)
+    set n = n + get(board, r,     c - 1, rows, cols)
+    set n = n + get(board, r,     c + 1, rows, cols)
+    set n = n + get(board, r + 1, c - 1, rows, cols)
+    set n = n + get(board, r + 1, c,     rows, cols)
+    set n = n + get(board, r + 1, c + 1, rows, cols)
+    return n
+}
+
+fn step(board: [[int]], rows: int, cols: int) -> [[int]]
+{
+    let next: [[int]] = make_board(rows, cols)
+    let r: int = 0
+    while r < rows
+    {
+        let c: int = 0
+        while c < cols
+        {
+            let alive: int = board[r][c]
+            let n: int = count_neighbors(board, r, c, rows, cols)
+            let will_live: int = 0
+            if alive == 1
+            {
+                if n == 2 set will_live = 1
+                if n == 3 set will_live = 1
+            }
+            if alive == 0
+            {
+                if n == 3 set will_live = 1
+            }
+            set next[r][c] = will_live
+            set c = c + 1
+        }
+        set r = r + 1
+    }
+    return next
+}
+
+fn print_board(board: [[int]], rows: int, cols: int)
+{
+    call print("+")
+    let i: int = 0
+    while i < cols
+    {
+        call print("-")
+        call print("-")
+        set i = i + 1
+    }
+    call print("+")
+    call print_nl()
+    let r: int = 0
+    while r < rows
+    {
+        call print("|")
+        let c: int = 0
+        while c < cols
+        {
+            if board[r][c] == 1 call print("[]")
+            if board[r][c] == 0 call print("  ")
+            set c = c + 1
+        }
+        call print("|")
+        call print_nl()
+        set r = r + 1
+    }
+    call print("+")
+    let j: int = 0
+    while j < cols
+    {
+        call print("-")
+        call print("-")
+        set j = j + 1
+    }
+    call print("+")
+    call print_nl()
+}
+
+fn main() -> int
+{
+    let rows: int = 8
+    let cols: int = 8
+    let board: [[int]] = make_board(rows, cols)
+    set board[1][2] = 1
+    set board[2][3] = 1
+    set board[3][1] = 1
+    set board[3][2] = 1
+    set board[3][3] = 1
+    let iter: int = 0
+    while iter <= 12
+    {
+        call print("Iteration: ")
+        call print_int(iter)
+        call print_nl()
+        call print_board(board, rows, cols)
+        call print_nl()
+        set board = step(board, rows, cols)
+        set iter = iter + 1
+    }
+    return 0
+}

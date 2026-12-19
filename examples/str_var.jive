@@ -1,0 +1,7 @@
+fn main() -> int
+{
+    let message: str = "Hello, World!"
+    call print(message)
+    call print_nl()
+    return 0
+}

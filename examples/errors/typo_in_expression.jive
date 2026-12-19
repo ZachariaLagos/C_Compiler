@@ -1,0 +1,7 @@
+// 'couner' is a typo for 'counter': the compiler should say so.
+fn main() -> int
+{
+    let counter: int = 10
+    let total: int = 0
+    return couner + total
+}

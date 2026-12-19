@@ -1,0 +1,1 @@
+fn baz() -> int { let a: int = 3  let a: int = 5 }

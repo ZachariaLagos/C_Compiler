@@ -1,0 +1,12 @@
+fn greet(name: str)
+{
+    call print("Hello, ")
+    call print(name)
+    call print_nl()
+}
+fn main() -> int
+{
+    call greet("Alice")
+    call greet("Bob")
+    return 0
+}

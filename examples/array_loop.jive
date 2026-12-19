@@ -1,0 +1,20 @@
+fn main() -> int
+{
+    let arr: [int] = alloc(10)
+    let i: int = 0
+    while i < 10
+    {
+        set arr[i] = i * i
+        set i = i + 1
+    }
+    let sum: int = 0
+    set i = 0
+    while i < 10
+    {
+        set sum = sum + arr[i]
+        set i = i + 1
+    }
+    call print_int(sum)
+    call print_nl()
+    return 0
+}

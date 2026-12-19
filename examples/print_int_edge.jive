@@ -1,0 +1,12 @@
+fn main() -> int
+{
+    call print_int(0)
+    call print_nl()
+    call print_int(1)
+    call print_nl()
+    call print_int(100)
+    call print_nl()
+    call print_int(1000)
+    call print_nl()
+    return 0
+}

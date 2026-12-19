@@ -1,0 +1,8 @@
+fn main() -> int
+{
+    let a: int = 1
+    let b: int = a + 5
+    set a = b * 2
+    set b = a * 3
+    return a + b - 6
+}

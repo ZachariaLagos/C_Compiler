@@ -1,0 +1,12 @@
+fn fib(n: int) -> int
+{
+    if n <= 1 return n
+    return fib(n - 1) + fib(n - 2)
+}
+fn main() -> int
+{
+    let result: int = 0
+    let n: int = 0
+    while n < 10 { set result = result + fib(n)  set n = n + 1 }
+    return result
+}

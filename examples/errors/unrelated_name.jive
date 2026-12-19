@@ -1,0 +1,6 @@
+// 'zzz' resembles nothing declared here, so no suggestion should be offered.
+fn main() -> int
+{
+    let counter: int = 10
+    return zzz
+}

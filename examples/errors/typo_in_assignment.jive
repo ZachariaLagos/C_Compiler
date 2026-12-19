@@ -1,0 +1,7 @@
+// 'resutl' is a typo for 'result'.
+fn main() -> int
+{
+    let result: int = 0
+    set resutl = 42
+    return result
+}
